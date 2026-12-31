@@ -1,0 +1,49 @@
+{
+ "actions": [],
+ "autoname": "format:INTLOG-{YYYY}-{#####}",
+ "creation": "2026-12-29 10:50:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "operation",
+  "onboarding_request",
+  "status",
+  "error_category",
+  "column_break_meta",
+  "failure_time",
+  "actor",
+  "retry_status",
+  "resolution_status",
+  "section_details",
+  "details",
+  "error_message"
+ ],
+ "fields": [
+  { "fieldname": "operation", "fieldtype": "Data", "in_list_view": 1, "in_standard_filter": 1, "label": "Operation", "read_only": 1, "reqd": 1 },
+  { "fieldname": "onboarding_request", "fieldtype": "Link", "in_list_view": 1, "in_standard_filter": 1, "label": "Onboarding Request", "options": "Employee Onboarding Request", "read_only": 1 },
+  { "default": "Success", "fieldname": "status", "fieldtype": "Select", "in_list_view": 1, "in_standard_filter": 1, "label": "Status", "options": "Success\nFailed", "read_only": 1 },
+  { "fieldname": "error_category", "fieldtype": "Select", "in_standard_filter": 1, "label": "Error Category", "options": "\nOAuth / Auth\nScope / Permission\nFolder Error\nUpload Error\nRetrieval Error\nValidation\nNetwork / Timeout\nQuota / Rate Limit\nDatabase Reconciliation", "read_only": 1 },
+  { "fieldname": "column_break_meta", "fieldtype": "Column Break" },
+  { "fieldname": "failure_time", "fieldtype": "Datetime", "in_list_view": 1, "label": "Timestamp", "read_only": 1 },
+  { "fieldname": "actor", "fieldtype": "Link", "label": "Actor", "options": "User", "read_only": 1 },
+  { "default": "N/A", "fieldname": "retry_status", "fieldtype": "Select", "label": "Retry Status", "options": "N/A\nPending Retry\nRetried\nExhausted" },
+  { "default": "Open", "fieldname": "resolution_status", "fieldtype": "Select", "in_standard_filter": 1, "label": "Resolution Status", "options": "Open\nResolved\nIgnored" },
+  { "fieldname": "section_details", "fieldtype": "Section Break" },
+  { "fieldname": "details", "fieldtype": "Small Text", "label": "Details", "read_only": 1 },
+  { "fieldname": "error_message", "fieldtype": "Small Text", "label": "Error Message (Sanitised)", "read_only": 1 }
+ ],
+ "links": [],
+ "modified": "2026-12-29 10:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "Onboarding",
+ "name": "Onboarding Integration Log",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  { "read": 1, "write": 1, "report": 1, "role": "System Manager" },
+  { "read": 1, "report": 1, "role": "HR Manager" }
+ ],
+ "sort_field": "failure_time",
+ "sort_order": "DESC",
+ "states": []
+}

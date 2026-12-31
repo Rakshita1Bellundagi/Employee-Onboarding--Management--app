@@ -4,11 +4,14 @@ authors = [
     { name = "Adithya", email = "adithyam.mca@gmail.com"}
 ]
 description = "Custom Employee Onboarding app for ERPNext v16"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
     # "frappe~=16.0.0" # Installed and managed by bench.
+    "google-api-python-client>=2.100",
+    "google-auth>=2.20",
+    "google-auth-oauthlib>=1.0",
 ]
 
 [build-system]

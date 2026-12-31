@@ -1,0 +1,27 @@
+{
+ "app": "employee_onboarding_app",
+ "creation": "2026-12-29 10:50:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "header_icon": "user-plus",
+ "idx": 0,
+ "items": [
+  { "child": 0, "collapsible": 0, "icon": "layout-dashboard", "indent": 0, "keep_closed": 0, "label": "Dashboard", "link_to": "eo-dashboard", "link_type": "Page", "show_arrow": 0, "type": "Link" },
+  { "child": 0, "collapsible": 0, "icon": "user-plus", "indent": 0, "keep_closed": 0, "label": "New Onboarding", "link_to": "eo-request-form", "link_type": "Page", "show_arrow": 0, "type": "Link" },
+  { "child": 0, "collapsible": 0, "icon": "clipboard-list", "indent": 0, "keep_closed": 0, "label": "All Requests", "link_to": "eo-requests", "link_type": "Page", "show_arrow": 0, "type": "Link" },
+  { "child": 0, "collapsible": 0, "icon": "hash", "indent": 0, "keep_closed": 0, "label": "ID Allocation", "link_to": "eo-id-allocation", "link_type": "Page", "show_arrow": 0, "type": "Link" },
+  { "child": 0, "collapsible": 0, "icon": "shield-check", "indent": 0, "keep_closed": 0, "label": "HR Verification", "link_to": "eo-hr-verification", "link_type": "Page", "show_arrow": 0, "type": "Link" },
+  { "child": 0, "collapsible": 0, "icon": "folder-open", "indent": 0, "keep_closed": 0, "label": "Documents", "link_to": "eo-documents", "link_type": "Page", "show_arrow": 0, "type": "Link" },
+  { "child": 0, "collapsible": 0, "icon": "history", "indent": 0, "keep_closed": 0, "label": "History", "link_to": "eo-history", "link_type": "Page", "show_arrow": 0, "type": "Link" },
+  { "child": 0, "collapsible": 0, "icon": "users", "indent": 0, "keep_closed": 0, "label": "Employee Records", "link_to": "Employee", "link_type": "DocType", "show_arrow": 0, "type": "Link" },
+  { "child": 0, "collapsible": 0, "icon": "bar-chart-3", "indent": 0, "keep_closed": 0, "label": "Reports", "link_to": "eo-reports", "link_type": "Page", "show_arrow": 0, "type": "Link" },
+  { "child": 0, "collapsible": 0, "icon": "settings", "indent": 0, "keep_closed": 0, "label": "Settings", "link_to": "eo-settings", "link_type": "Page", "show_arrow": 0, "type": "Link" }
+ ],
+ "modified": "2026-12-29 10:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "Onboarding",
+ "name": "Employee Onboarding",
+ "owner": "Administrator",
+ "standard": 1,
+ "title": "Employee Onboarding"
+}

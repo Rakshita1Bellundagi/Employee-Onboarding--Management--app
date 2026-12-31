@@ -1,0 +1,44 @@
+{
+ "actions": [],
+ "autoname": "format:IDLOG-{YYYY}-{#####}",
+ "creation": "2026-12-29 10:50:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee_id",
+  "division",
+  "series",
+  "onboarding_request",
+  "column_break_meta",
+  "allocated_by",
+  "allocation_timestamp",
+  "allocation_status",
+  "reason"
+ ],
+ "fields": [
+  { "fieldname": "employee_id", "fieldtype": "Data", "in_list_view": 1, "in_standard_filter": 1, "label": "Employee ID", "read_only": 1, "reqd": 1, "unique": 1 },
+  { "fieldname": "division", "fieldtype": "Link", "in_list_view": 1, "in_standard_filter": 1, "label": "Company / Division", "options": "Onboarding Division", "read_only": 1, "reqd": 1 },
+  { "fieldname": "series", "fieldtype": "Link", "label": "Series", "options": "Employee ID Allocation Series", "read_only": 1 },
+  { "fieldname": "onboarding_request", "fieldtype": "Link", "in_list_view": 1, "label": "Onboarding Request", "options": "Employee Onboarding Request", "read_only": 1 },
+  { "fieldname": "column_break_meta", "fieldtype": "Column Break" },
+  { "fieldname": "allocated_by", "fieldtype": "Link", "in_list_view": 1, "label": "Allocated By", "options": "User", "read_only": 1 },
+  { "fieldname": "allocation_timestamp", "fieldtype": "Datetime", "in_list_view": 1, "label": "Allocation Timestamp", "read_only": 1 },
+  { "default": "Allocated", "fieldname": "allocation_status", "fieldtype": "Select", "in_list_view": 1, "in_standard_filter": 1, "label": "Allocation Status", "options": "Allocated\nUsed\nReserved\nCancelled", "read_only": 1 },
+  { "fieldname": "reason", "fieldtype": "Small Text", "label": "Reason / Remarks", "read_only": 1 }
+ ],
+ "links": [],
+ "modified": "2026-12-29 10:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "Onboarding",
+ "name": "Employee ID Allocation Log",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  { "read": 1, "role": "System Manager" },
+  { "read": 1, "report": 1, "role": "HR Manager" },
+  { "read": 1, "role": "HR User" }
+ ],
+ "sort_field": "allocation_timestamp",
+ "sort_order": "DESC",
+ "states": []
+}

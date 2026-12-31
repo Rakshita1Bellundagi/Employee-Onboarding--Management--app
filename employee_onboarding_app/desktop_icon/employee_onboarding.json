@@ -1,0 +1,26 @@
+{
+ "app": "employee_onboarding_app",
+ "creation": "2026-12-29 10:50:00.000000",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon_type": "App",
+ "idx": 16,
+ "label": "Employee Onboarding",
+ "link": "/desk/eo-dashboard",
+ "link_type": "External",
+ "logo_url": "/assets/employee_onboarding_app/images/onboarding-logo.svg",
+ "modified": "2026-12-29 10:50:00.000000",
+ "modified_by": "Administrator",
+ "name": "Employee Onboarding",
+ "owner": "Administrator",
+ "restrict_removal": 0,
+ "roles": [
+  { "role": "System Manager" },
+  { "role": "HR Manager" },
+  { "role": "HR User" },
+  { "role": "Branch Manager" },
+  { "role": "CRE" }
+ ],
+ "standard": 1
+}

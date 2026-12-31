@@ -1,0 +1,70 @@
+{
+ "actions": [],
+ "autoname": "field:division_name",
+ "creation": "2026-12-29 10:50:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "division_name",
+  "division_code",
+  "company",
+  "id_series",
+  "active"
+ ],
+ "fields": [
+  {
+   "fieldname": "division_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Division Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "division_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Division Code",
+   "reqd": 1
+  },
+  {
+   "description": "Linked existing ERPNext Company. Required before activating this division.",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "description": "Optional shared Employee ID Allocation Series (e.g. NMPL and Anusharan Premia share prefix 4 / 40001).",
+   "fieldname": "id_series",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "ID Series (Shared)",
+   "options": "Employee ID Allocation Series"
+  },
+  {
+   "default": "0",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-29 10:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "Onboarding",
+ "name": "Onboarding Division",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  { "create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1 },
+  { "create": 1, "delete": 1, "read": 1, "role": "HR Manager", "write": 1 },
+  { "read": 1, "role": "HR User" }
+ ],
+ "sort_field": "division_name",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

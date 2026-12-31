@@ -1,0 +1,127 @@
+{
+ "actions": [],
+ "autoname": "field:division",
+ "creation": "2026-12-29 10:50:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "division",
+  "company",
+  "series_prefix",
+  "sequence_padding",
+  "next_employee_number",
+  "active",
+  "column_break_audit",
+  "last_allocated_number",
+  "last_allocated_employee_id",
+  "allocation_count",
+  "last_allocation_date",
+  "last_allocated_request"
+ ],
+ "fields": [
+  {
+   "fieldname": "division",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company / Division",
+   "options": "Onboarding Division",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fetch_from": "division.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "series_prefix",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Series Prefix",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "default": "4",
+   "description": "4 digits produces 10001..90001 and 140001, 260001 per PRD Section 6.3.",
+   "fieldname": "sequence_padding",
+   "fieldtype": "Int",
+   "label": "Sequence Padding",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "next_employee_number",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Next Employee Number",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_audit",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "last_allocated_number",
+   "fieldtype": "Int",
+   "label": "Last Allocated Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_allocated_employee_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Last Allocated Employee ID",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "allocation_count",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Allocation Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_allocation_date",
+   "fieldtype": "Datetime",
+   "label": "Last Allocation Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_allocated_request",
+   "fieldtype": "Link",
+   "label": "Last Allocated Request",
+   "options": "Employee Onboarding Request",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-29 10:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "Onboarding",
+ "name": "Employee ID Allocation Series",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  { "create": 1, "delete": 1, "read": 1, "role": "System Manager", "write": 1 },
+  { "create": 1, "delete": 1, "read": 1, "role": "HR Manager", "write": 1 },
+  { "read": 1, "role": "HR User" }
+ ],
+ "sort_field": "creation",
+ "sort_order": "ASC",
+ "states": [],
+ "track_changes": 1
+}

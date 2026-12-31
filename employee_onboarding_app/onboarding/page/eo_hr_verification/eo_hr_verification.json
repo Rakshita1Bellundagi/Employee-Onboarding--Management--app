@@ -1,0 +1,1 @@
+{ "creation": "2026-12-29 11:02:00.000000", "docstatus": 0, "doctype": "Page", "icon": "shield-check", "module": "Onboarding", "name": "eo-hr-verification", "owner": "Administrator", "page_name": "eo-hr-verification", "roles": [{ "role": "System Manager" }, { "role": "HR Manager" }, { "role": "HR User" }], "standard": "Yes", "title": "HR Verification" }

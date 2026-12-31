@@ -1,0 +1,1 @@
+{ "creation": "2026-12-29 10:50:00.000000", "docstatus": 0, "doctype": "Page", "icon": "bar-chart-3", "module": "Onboarding", "name": "eo-reports", "owner": "Administrator", "page_name": "eo-reports", "roles": [{ "role": "System Manager" }, { "role": "HR Manager" }, { "role": "HR User" }], "standard": "Yes", "title": "Onboarding Reports" }
