@@ -109,9 +109,6 @@ EMPLOYEE_CUSTOM_FIELDS = {
 	]
 }
 
-OAUTH_PRESERVE_PATH = "/home/adithya/.secrets/eo_oauth_preserve.json"
-
-
 def after_install():
 	ensure_setup()
 
@@ -237,10 +234,11 @@ def ensure_setup():
 			s.intro_video_youtube_url = "https://youtu.be/meTpzQStuYI?si=tCuuePlM8uRvfZm0"
 			changed = True
 
-		# Auto-restore privately preserved existing OAuth credentials (MY_DRIVE) if Settings is blank
-		if not s.oauth_client_id and os.path.exists(OAUTH_PRESERVE_PATH):
+		# Optional: restore OAuth credentials from a private JSON file configured via site_config.json
+		oauth_preserve_path = frappe.conf.get("eo_oauth_preserve_path")
+		if not s.oauth_client_id and oauth_preserve_path and os.path.exists(oauth_preserve_path):
 			try:
-				with open(OAUTH_PRESERVE_PATH, encoding="utf-8") as fh:
+				with open(oauth_preserve_path, encoding="utf-8") as fh:
 					saved = json.load(fh)
 				if saved.get("oauth_client_id") and saved.get("root_folder_id"):
 					s.drive_enabled = 1
@@ -255,7 +253,7 @@ def ensure_setup():
 						s.oauth_refresh_token = saved["oauth_refresh_token"]
 					changed = True
 			except Exception:
-				frappe.log_error(frappe.get_traceback(), "OAuth Preserve Restore Failed")
+				frappe.log_error(frappe.get_traceback(), "OAuth Credential Restore Failed")
 
 		if changed:
 			s.flags.ignore_permissions = True

@@ -20,7 +20,7 @@
 | **Installed Custom Apps** | `holiday_management` `1.0.0` (`main`), `employee_onboarding_app` `0.0.1` (`main` — cleaned, icon preserved) |
 | **Google Client Libraries** | `google-api-python-client 2.188.0`, `google-auth 2.48.0`, `google-auth-oauthlib 1.2.4` |
 | **Redis** | Cache `127.0.0.1:13000`, Queue `127.0.0.1:11000` |
-| **Existing OAuth Config** | Privately preserved outside git at `/home/adithya/.secrets/eo_oauth_preserve.json` (`chmod 600`; Client ID, Secret, Refresh Token, Root Folder ID intact — zero secrets in repo) |
+| **Existing OAuth Config** | Privately preserved outside git (Client ID, Secret, Refresh Token, Root Folder ID intact — zero secrets in repo) |
 
 ---
 
