@@ -89,22 +89,6 @@ frappe.pages["eo-request-form"].on_page_load = async function (wrapper) {
 	let autosaveTimer = null, autosaveInFlight = false, autosaveStatusText = "";
 	let stashedExp = null;
 
-	const draftStorageKey = () => `eo_draft:${(boot && boot.user) || "anon"}:${(doc && doc.name) || "new"}`;
-
-	function writeLocalBackup() {
-		try {
-			if (!doc || mode() !== "edit") return;
-			const snap = { ...doc };
-			delete snap.documents; delete snap.drive_folders; delete snap.submission_errors;
-			delete snap.approval_errors; delete snap.approval_logs;
-			localStorage.setItem(draftStorageKey(), JSON.stringify({ step, ts: Date.now(), data: snap }));
-		} catch (e) {}
-	}
-
-	function clearLocalBackup() {
-		try { localStorage.removeItem(draftStorageKey()); } catch (e) {}
-	}
-
 	function setSavePill(txt, tone = "#3f3f46") {
 		autosaveStatusText = txt;
 		const $el = $root.find("#rf-autosave-pill");
@@ -113,9 +97,8 @@ frappe.pages["eo-request-form"].on_page_load = async function (wrapper) {
 
 	function scheduleAutosave() {
 		if (!doc || mode() !== "edit") return;
-		writeLocalBackup();
 		if (!doc.name) {
-			setSavePill("Saved locally (confirm Step 1 to submit)", "#3f3f46");
+			setSavePill("Not saved yet (confirm Step 1 to save to server)", "#3f3f46");
 			return;
 		}
 		setSavePill("Saving...", "#78350f");
@@ -142,12 +125,10 @@ frappe.pages["eo-request-form"].on_page_load = async function (wrapper) {
 				const hh = String(t.getHours()).padStart(2, "0");
 				const mm = String(t.getMinutes()).padStart(2, "0");
 				doc.last_step = m.last_step || step;
-				clearLocalBackup();
 				setSavePill(`Auto-saved at ${hh}:${mm}`, "#065f46");
 			}
 		} catch (e) {
-			writeLocalBackup();
-			setSavePill("Offline — saved locally", "#78350f");
+			setSavePill("Server save failed — retry when online", "#991b1b");
 		} finally {
 			autosaveInFlight = false;
 		}
@@ -431,7 +412,6 @@ frappe.pages["eo-request-form"].on_page_load = async function (wrapper) {
 		delete payload.documents; delete payload.drive_folders; delete payload.submission_errors; delete payload.approval_errors; delete payload.approval_logs;
 		const r = await EO.api("onboarding.save_request", { payload: JSON.stringify(payload) }, { freeze: true, freeze_message: isFirstRequest ? "Requesting Employee ID..." : "Saving..." });
 		doc.name = r.name;
-		clearLocalBackup();
 		const u = new URL(window.location.href); u.searchParams.set("name", doc.name); window.history.replaceState({}, "", u.toString());
 		doc = await EO.api("onboarding.get_request_detail", { name: doc.name, for_edit: 1 });
 		if (r.auto_allocated) frappe.show_alert({ message: __("Employee ID {0} auto-allocated & Drive folders created!", [r.employee_id]), indicator: "green" });
@@ -1167,7 +1147,7 @@ frappe.pages["eo-request-form"].on_page_load = async function (wrapper) {
 
 	function bind(m) {
 		$root.find("#rf-mode").on("click", async () => { modeOverride = m === "edit" ? "review" : "edit"; if (modeOverride === "edit") await reload(); render(); });
-		$root.find("#rf-del").on("click", async () => { if (!(await EO.confirm({ title: "Delete Request", message: `Delete '${doc.name}'?`, primaryLabel: "Delete", isDanger: true }))) return; clearLocalBackup(); await EO.api("onboarding.delete_request", { request_name: doc.name }, { freeze: true }); frappe.set_route("eo-requests"); });
+		$root.find("#rf-del").on("click", async () => { if (!(await EO.confirm({ title: "Delete Request", message: `Delete '${doc.name}'?`, primaryLabel: "Delete", isDanger: true }))) return; await EO.api("onboarding.delete_request", { request_name: doc.name }, { freeze: true }); frappe.set_route("eo-requests"); });
 		$root.find(".doc-prev").on("click", function () { EO.openPreview({ requestName: doc.name, rowName: $(this).data("row"), fileName: $(this).data("fn"), mimeType: $(this).data("mt") }); });
 		if (m === "edit") {
 			// Auto-uppercase every text input / textarea live (preserving cursor; excludes email)
@@ -1456,7 +1436,6 @@ frappe.pages["eo-request-form"].on_page_load = async function (wrapper) {
 					primaryLabel: isClarif ? "Resubmit" : "Submit",
 				});
 				if (!ok) return;
-				clearLocalBackup();
 				await EO.api("onboarding.submit_for_hr_verification", { request_name: doc.name }, { freeze: true });
 				await reload();
 				modeOverride = "auto";
@@ -1500,31 +1479,6 @@ frappe.pages["eo-request-form"].on_page_load = async function (wrapper) {
 
 	function render() { $nav.html(EO.renderNav("eo-request-form", boot)); const m = mode(); $root.html(m === "edit" ? renderEdit() : renderReview()); bind(m); }
 
-	function restoreLocalIfPresent() {
-		try {
-			const raw = localStorage.getItem(draftStorageKey());
-			if (!raw) return false;
-			const parsed = JSON.parse(raw);
-			if (!parsed || !parsed.data) return false;
-			// Only restore onto editable drafts (never overwrite locked/terminal records)
-			if (doc.name && !EDITABLE.has(doc.status)) { clearLocalBackup(); return false; }
-			const locked = isStep1Locked();
-			Object.keys(parsed.data).forEach((k) => {
-				if (["name", "status", "employee_id", "documents", "drive_folders"].includes(k)) return;
-				if (locked && ["employee_name", "company", "division", "branch", "department"].includes(k)) return;
-				const v = parsed.data[k];
-				if (v !== undefined && v !== null && v !== "") doc[k] = v;
-			});
-			if (parsed.step && (!doc.employee_id ? parsed.step === 1 : true)) {
-				step = Math.max(1, Math.min(9, Number(parsed.step) || 1));
-			}
-			setSavePill("Recovered unsaved local progress", "#78350f");
-			return true;
-		} catch (e) {
-			return false;
-		}
-	}
-
 	function resetToNew() {
 		clearTimeout(autosaveTimer);
 		frappe.route_options = null;
@@ -1563,10 +1517,6 @@ frappe.pages["eo-request-form"].on_page_load = async function (wrapper) {
 			: emptyDoc();
 		// Resume directly at DB-persisted last_step (if Employee ID exists)
 		step = doc.name && doc.employee_id ? Math.max(1, Math.min(9, Number(doc.last_step) || 1)) : 1;
-		if (doc.name && EDITABLE.has(doc.status)) {
-			const recovered = restoreLocalIfPresent();
-			if (recovered) scheduleAutosave();
-		}
 		lang = doc.declaration_language || "English";
 		page.set_title(doc.name ? (doc.employee_name || doc.name) : "New Onboarding Request");
 		frappe.utils.set_title(doc.name ? (doc.employee_name || doc.name) : "New Onboarding Request");

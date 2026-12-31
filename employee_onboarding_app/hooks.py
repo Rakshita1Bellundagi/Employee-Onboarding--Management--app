@@ -20,8 +20,8 @@ add_to_apps_screen = [
 	}
 ]
 
-app_include_css = ["/assets/employee_onboarding_app/css/employee_onboarding.css?v=37"]
-app_include_js = ["/assets/employee_onboarding_app/js/employee_onboarding.js?v=37"]
+app_include_css = ["/assets/employee_onboarding_app/css/employee_onboarding.css?v=38"]
+app_include_js = ["/assets/employee_onboarding_app/js/employee_onboarding.js?v=38"]
 
 awesomebar_search = ["employee_onboarding_app.employee_onboarding.services.search_service.awesomebar_results"]
 
